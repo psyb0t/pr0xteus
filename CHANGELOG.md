@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.10 - 2026-12-06
+
+- The Tailscale sidecar moves from `tailscale/tailscale:v1.96.5` to `v1.104.7`, pinned by digest, in `docker-compose.yml` and the bootstrap copy. Tailscale's Android 1.106 client could not exchange traffic with 1.96 peers under Headscale 0.29.7 and older, and the newer sidecar keeps the node reachable from current clients. `pr0xteus upgrade` refreshes the Compose files and picks it up.
+
 ## v0.11.9 - 2026-11-27
 
 - Fixes the two reachable vulnerabilities that `make sec` reported. The Go builders move from Go 1.26.10 to 1.26.11, which fixes GO-2026-6859 (an HTTP/1 server crash caused by a `MaxBytesReader` header race in `net/http`). OpenTelemetry moves from v1.44.0 to v1.47.0, with go-logr/logr following from v1.4.3 to v1.4.4, which fixes GO-2026-6974 (a bypass of the attribute value length limit with U+FFFD characters). The controller, cell, development and integration images all build with Go 1.26.11.
